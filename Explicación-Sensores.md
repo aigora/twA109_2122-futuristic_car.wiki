@@ -1,5 +1,5 @@
 
-- Sensor de Ultra sonidos:
+### Sensor de Ultra sonidos:
 La función principal del sensor de ultrasonidos en el proyecto será la de detectar objetos y paredes a cierta proximidad de la parte trasera del vehículo, haciendo que se vayan recogiendo datos de distancia y llegada a una marca establecida en el programa este mande la orden de parar para evitar que colisionen. 
 
 Esto se llevará a cabo gracias a que con el funcionamiento del sensor este irá emitiendo una señal sonora de entre 2 y 400 cm que al rebotar con el objeto o pared en cuestión será reflejada y captada por el mismo, calculando el tiempo de ida y vuelta para devolver una distancia. Sabiendo que aproximadamente la velocidad de la señal sonora es de 343m/s.
@@ -26,7 +26,7 @@ distanceC duration 10/292/ 2: //convertimos a distancia, en ca
 return distanceCm;`
 
 
-- Sensor de infrarrojos:
+### Sensor de infrarrojos:
 A diferencia del sensor de ultrasonidos, el sensor de infrarrojos es algo más preciso en ciertos aspectos, ya que al funcionar con señales de luz, estas no se dispersan ni son fáciles de hacer desaparecer, pero tiene el inconveniente de tener un menor rango de actuación.
 Por todo esto, la finalidad del sensor de infrarrojos será la de detectar cuerpos que se interpongan en el camino del vehículo y así parar en seco para no chocar, simulando los sistemas que tienen algunos coches para no colisionar con peatones.
 La señal que mandará al programa será simplemente si hay un cuerpo delante o no, para luego ordenar a los motores que paren.
@@ -54,7 +54,7 @@ tetch uses 6754 bytes (26) of ornaram storage space Maximum is 32256 bytes obal 
 3:50/8:57 Arduino program >`
 
 
--Sensor de temperatura:
+### Sensor de temperatura:
 El sensor de temperatura tendrá el trabajo de ir recopilando diversas temperaturas a lo largo del tiempo para después calcular una temperatura media.
 Este sensor funciona gracias a un componente sensible a la humedad, un termistor y un circuito integrado. Puesto que lo que nos interesa es cómo detecta la temperatura, nos centraremos en el funcionamiento de esta parte, la cual es el termistor, el que en realidad es un resistor variable, lo cual se resume en una resistencia cuya capacidad disminuye a medida que aumenta su temperatura (en nuestro caso la temperatura del exterior) y da el valor de esta.
 Código de ejemplo:
@@ -80,7 +80,7 @@ int readData = DHT.read22(dataPin);
  delay(2000);
 }`
 
--Motores: 
+### Motores: 
 Estos funcionan gracias al alineamiento de dos campos magnéticos generados por un estator o parte fija del motor que con el suyo hace girar una espira con el otro campo generando así la rotación.
 Los motores simplemente tendrán la función de mover el vehículo para darle sensación de realismo y complementar las funcionalidades de algunos de los otros sensores como el de ultrasonidos o el de infrarrojos. También haremos un cálculo de la velocidad media con datos recopilados por las revoluciones por segundo que estos motores den.
 
@@ -102,7 +102,7 @@ analogWrite(motorPin, speed);}}}`
 
 
 
-Servomotor
+### Servomotor
 
 Un servomotor, es un actuador rotativo o motor que permite un control preciso en términos de posición angular, aceleración y velocidad, capacidades que un motor normal no tiene. Al contrario que los motores normales, el servo no da vueltas completas, sino que tiene un rango de rotación (o movimiento) de 0º a 180º. 
 El servo tiene en su interior un motor de corriente continua y también suelen tener un potenciómetro unido al eje del servo que permite a este conocer la posición del eje.
@@ -146,7 +146,7 @@ Su código será:
   `delay(1000);`
 
 
-Fotorresistor
+### Fotorresistor
 Los fotorresistores es un componente electrónico cuya resistencia se modifica, funciona según el principio de la fotoconductividad. La fotoconductividad es un fenómeno óptico en el que la conductividad del material aumenta cuando el material absorbe la luz. 
 Porque es capaz de cambiar su conductividad puede detectar la luz que hay a su alrededor y obtener la intensidad de esta.  
 Por lo tanto podemos utilizar este sensor para detectar la luz que hay alrededor de nuestro motor para así dar una intensidad menor o mayor al led que utilizaremos para contrarrestar la luz que falte. 
@@ -173,7 +173,7 @@ El código para el fotorresistor será:
 `}`
 
 
-LEDs
+### LEDs
 Una luz LED es un diodo, es decir, que trasvasa electrones entre dos materiales semiconductores (pareja positivo-negativo), produciendo así un voltaje entre la pareja, dando un flujo de partículas desde cada uno de los semiconductores al otro. Así es como el LED produce la luz.
 En nuestro proyecto vamos a utilizar los LEDs para iluminar por donde pasará el coche y también, si hay falta de luz (esta falta la indicará el fotoresistor), podría incrementar su intensidad de luz haciendo así más visible el camino.
 El código que utilizaremos será:
